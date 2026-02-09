@@ -1,48 +1,45 @@
-import { useState } from 'react'
+import React, { Component } from 'react'
 import './App.css'
 
-function App() {
-  return (
-    <div className="page">
-      <div className="id-card">
-       
-        <div className="punch-hole"></div>
+export default class App extends Component {
+  constructor(){
+    super();
+    this.state = {data: {
+      name : "K Glory",
+      role : "Part Time Developer",
+      bio : "I write code the way some people write poetry",
+      status: [{label: "Posts", value: "30"}, {label: "Followers", value: "1M"}, {label: "Following", value: "2"}]
+    }};
+  }
+  render() {
+    const { data } = this.state;
+    const BASEURL = import.meta.env.VITE_BASE_URL;
+    return (
+     <div className="card-container">
+  <div className="profile">
+    <img src="project4.png" alt="profile" />
 
-        <div className="header">
-          <h3>KL UNIVERSITY</h3>
-          <span className="badge">STUDENT</span>
-        </div>
+    <div className="details">
+      <h2>{data.name}</h2>
+      <p className="role">{data.role}</p>
+      <p className="bio">{data.bio}</p>
 
-        <div className="photo-section">
-          <div className="photo-placeholder">
-             
-             <span>PHOTO</span>
-          </div>
-        </div>
-
-        <div className="details">
-          <h2 className="name">K.Glory</h2>
-          <p className="id-pill">ID: 2500031830</p>
-          
-          <div className="info-grid">
-            <div className="info-item">
-              <span className="label">Branch</span>
-              <span className="value">CSE</span>
-            </div>
-            <div className="info-item">
-              <span className="label">Year</span>
-              <span className="value">2025-2029</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="footer">
-          
-          <div className="barcode"></div>
-        </div>
+      <div className="actions">
+        <button className="follow">Follow</button>
+        <button className="message">Message</button>
       </div>
     </div>
-  );
-}
+  </div>
 
-export default App;
+  <div className="stats">
+    {data.status.map((d) => (
+      <div className="stat" key={d.label}>
+        <p className="value">{d.value}</p>
+        <p className="label">{d.label.toUpperCase()}</p>
+      </div>
+    ))}
+  </div>
+</div>
+    )
+  }
+}
